@@ -1,0 +1,7 @@
+// 04 — Optimizer demo: folding, CSE, dead code
+int a = 2 + 3;
+int b = a * 4;
+int c = a * 4;
+int d = b + 0;
+int unused = 99;
+print(b, c, d);

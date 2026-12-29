@@ -1,0 +1,6 @@
+// 05 — Errors on purpose: undeclared + type mismatch
+int x = 5;
+y = x + 1;
+string s = 42;
+int x = 9;
+print(x, s);

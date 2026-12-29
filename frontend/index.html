@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Compiler Pipeline &amp; Intermediate Code Generator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1> Visual Compiler <span>Pipeline</span></h1>
+  <span class="sub">VisiLang  lexer  parser  AST  semantics  TAC  optimizer  target code</span>
+  <div class="spacer"></div>
+  <button id="eduBtn"> Educational mode: on</button>
+  <button id="themeBtn"> Light</button>
+</header>
+<main>
+  <aside>
+    <h3>Sample programs</h3>
+    <div id="samples"></div>
+    <h3>Pipeline</h3>
+    <ul class="phase-list" id="phases"><li class="muted">Not compiled yet.</li></ul>
+    <h3>Compilation history</h3>
+    <div id="history"><p class="muted">Loading</p></div>
+    <h3>Language</h3>
+    <p class="muted">VisiLang: int, float, string, bool  if / else  while  for  func  print  // and /* */ comments. Full spec in docs/language-spec.md.</p>
+  </aside>
+  <section class="content">
+    <div class="dashboard" id="dashboard">
+      <div class="dash-card status-card" id="statusCard">
+        <span class="dash-label">Status</span>
+        <b id="dash-status">Ready</b>
+        <small id="dash-phase">No compilation yet</small>
+      </div>
+      <div class="dash-card"><span class="dash-label">Tokens</span><b id="dash-tokens">-</b></div>
+      <div class="dash-card"><span class="dash-label">TAC Lines</span><b id="dash-tac">-</b></div>
+      <div class="dash-card"><span class="dash-label">Optimized</span><b id="dash-opt">-</b></div>
+      <div class="dash-card"><span class="dash-label">Errors</span><b id="dash-errors">-</b></div>
+      <div class="dash-card"><span class="dash-label">Time</span><b id="dash-time">-</b></div>
+    </div>
+    <div class="pipe-strip" id="pipeStrip" aria-label="Compilation pipeline progress">
+      <span class="pipe-chip" data-phase="lexical">1 Lexical</span><span class="pipe-arrow"></span>
+      <span class="pipe-chip" data-phase="syntax">2 Syntax</span><span class="pipe-arrow"></span>
+      <span class="pipe-chip" data-phase="semantic">3 Semantic</span><span class="pipe-arrow"></span>
+      <span class="pipe-chip" data-phase="symbol_table">4 Symbols</span><span class="pipe-arrow"></span>
+      <span class="pipe-chip" data-phase="intermediate">5 TAC</span><span class="pipe-arrow"></span>
+      <span class="pipe-chip" data-phase="optimization">6 Optimize</span><span class="pipe-arrow"></span>
+      <span class="pipe-chip" data-phase="target">7 Target</span>
+    </div>
+    <div class="editor-wrap">
+      <div>
+        <h2 style="margin:0 0 8px;font-size:15px">Source code  VisiLang</h2>
+        <textarea id="source" spellcheck="false" placeholder="int a = 2 + 3 * 4;&#10;print(a);"></textarea>
+        <div class="toolbar">
+          <button class="primary" id="compileBtn"> Compile</button>
+          <button id="stepBtn">Next step </button>
+          <button id="prevBtn"> Previous step</button>
+          <button id="resetBtn">Reset</button>
+          <button id="clearBtn">Clear editor</button>
+          <button id="exportBtn"> Export JSON</button>
+          <button id="reportBtn"> Download report</button>
+        </div>
+        <p id="status" class="muted">Pick a sample, then press Compile. The backend must be running (see README).</p>
+        <h3 style="font-size:13px;color:var(--muted)">Live tokens</h3>
+        <p id="liveTokens" class="muted"></p>
+      </div>
+      <div>
+        <h2 style="margin:0 0 8px;font-size:15px">Errors &amp; diagnostics</h2>
+        <div class="panel" id="errors" style="min-height:120px"><p class="muted">No compilation yet.</p></div>
+        <div class="metrics" id="metrics"></div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="tokens">Tokens</button>
+      <button class="tab" data-tab="ast">AST</button>
+      <button class="tab" data-tab="symbols">Symbol Table</button>
+      <button class="tab" data-tab="tac">TAC / Quadruples / Triples</button>
+      <button class="tab" data-tab="optimization">Optimization</button>
+      <button class="tab" data-tab="cfg">Control Flow Graph</button>
+      <button class="tab" data-tab="target">Target Code</button>
+      <button class="tab" data-tab="grammar">Grammar  FIRST / FOLLOW  LL(1)</button>
+    </div>
+    <div class="panel" id="panel"><p class="muted">Compile a program to see its phases here.</p></div>
+  </section>
+</main>
+<footer>Visual Compiler Pipeline  every phase runs on the real output of the previous phase. No hardcoded compilation results.</footer>
+<script src="js/app.js"></script>
+</body>
+</html>

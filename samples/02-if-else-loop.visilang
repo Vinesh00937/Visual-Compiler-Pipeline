@@ -1,0 +1,13 @@
+// 02 — If-else and while loop
+int x = 10;
+int sum = 0;
+int i = 1;
+while (i <= x) {
+    sum = sum + i;
+    i = i + 1;
+}
+if (sum > 50) {
+    print("Large sum:", sum);
+} else {
+    print("Small sum:", sum);
+}

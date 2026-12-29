@@ -1,0 +1,5 @@
+// 01 — Arithmetic, TAC and constant folding
+int a = 2 + 3 * 4;
+int b = a * 2;
+float c = b / 4.0;
+print(a, b, c);
